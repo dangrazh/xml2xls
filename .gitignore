@@ -1,0 +1,10 @@
+/target
+/python
+/prompts
+/.claude
+/__pycache__
+/xml_testdata
+/xls_out
+/app_icon
+/build_spec
+icon_preview.png

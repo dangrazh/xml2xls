@@ -331,10 +331,16 @@ fn render_xml_popup(ctx: &egui::Context, state: &mut AppState) {
             let search_for_layouter = search_term.clone();
 
             // Build the layout job (cached by egui when text + parameters don't change).
-            let layouter = move |ui: &egui::Ui, text: &str, _wrap_width: f32| {
-                let job = xml_display::highlight_xml(text, font_for_layouter.clone(), &search_for_layouter, active);
-                ui.fonts(|f| f.layout_job(job))
-            };
+            let mut layouter =
+                move |ui: &egui::Ui, text: &dyn egui::TextBuffer, _wrap_width: f32| {
+                    let job = xml_display::highlight_xml(
+                        text.as_str(),
+                        font_for_layouter.clone(),
+                        &search_for_layouter,
+                        active,
+                    );
+                    ui.fonts(|f| f.layout_job(job))
+                };
 
             // Split the remaining space: text on the left, minimap on the right.
             // We use child_ui to create bounded sub-regions so the TextEdit
@@ -373,7 +379,7 @@ fn render_xml_popup(ctx: &egui::Context, state: &mut AppState) {
                     egui::TextEdit::multiline(&mut text)
                         .font(egui::TextStyle::Monospace)
                         .desired_width(f32::INFINITY)
-                        .layouter(&mut layouter.clone())
+                        .layouter(&mut layouter)
                         .show(ui);
                 });
 

@@ -32,8 +32,8 @@ rust_xlsxwriter = "0.79"
 regex = { version = "1.5", features = ["pattern"] }
 
 # GUI
-eframe = "0.31"
-egui_extras = { version = "0.31", features = ["all_loaders"] }
+eframe = "0.32"
+egui_extras = { version = "0.32", features = ["all_loaders"] }
 
 # File dialogs
 rfd = "0.15"
